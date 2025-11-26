@@ -7,11 +7,44 @@ import PersonalDetails from "../Component/Profile/PersonalDetails";
 import MyOrders from "../Component/Profile/MyOrders";
 import ChangePassword from "../Component/Profile/ChangePassword";
 import Navbar from "../Component/Navbar";
+import axios from "axios";
 
 const Profile = () => {
   const dispatch = useDispatch();
   const { user, loading: authLoading, error: authError } = useSelector((state) => state.auth);
   const { items: cartItems, loading: cartLoading, error: cartError } = useSelector((state) => state.cart);
+  
+
+ 
+  
+const handleImageChange = async (file) => {
+  const formData = new FormData();
+  formData.append("image", file);
+
+  try {
+    const token = localStorage.getItem("access_token");
+
+    const res = await axios.post(
+      "http://192.168.1.21:5000/upload-profile-photo",
+      formData,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "multipart/form-data",
+        },
+      }
+    );
+
+    // Refresh Redux user data
+    dispatch(fetchUserProfile());
+
+    alert("Profile photo updated!");
+
+  } catch (err) {
+    console.error("Upload error:", err);
+    alert("Failed to upload image");
+  }
+};
 
   // Fetch user profile and cart
   useEffect(() => {
@@ -26,10 +59,18 @@ const Profile = () => {
     dispatch(logout());
     window.location.href = "/login";
   };
+if (authLoading || cartLoading) 
+  return <Typography sx={{ mt: 5, textAlign: "center" }}>Loading...</Typography>;
 
-  if (authLoading || cartLoading) return <Typography sx={{ mt: 5, textAlign: "center" }}>Loading...</Typography>;
-  if (authError) return <Typography color="error" sx={{ mt: 5, textAlign: "center" }}>{authError}</Typography>;
-  if (!user) return <Typography sx={{ mt: 5, textAlign: "center" }}>Please log in to view your profile.</Typography>;
+if (authError) 
+  return (
+    <Typography color="error" sx={{ mt: 5, textAlign: "center" }}>
+      {authError?.message || authError || "Something went wrong"}
+    </Typography>
+  );
+
+if (!user) 
+  return <Typography sx={{ mt: 5, textAlign: "center" }}>Please log in to view your profile.</Typography>;
 
   return (
     <div className="container">
@@ -37,7 +78,7 @@ const Profile = () => {
       <Box sx={{ maxWidth: 800, mx: "auto", mt: 6, p: 3 }}>
         <Typography variant="h4" fontWeight={700} textAlign="center" mb={4}>My Profile</Typography>
 
-        <PersonalDetails user={user} />
+        <PersonalDetails user={user} onImageChange={handleImageChange}/>
         <MyOrders />
         <ChangePassword />
 

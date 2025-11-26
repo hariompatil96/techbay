@@ -17,6 +17,7 @@ import PaymentFormPage from "./Component/PaymentForm";
 import OrderConfirmPage from "./Component/OrderConfirmationPage";
 import CheckoutPage from "./Pages/CheckoutPage";
 import SingleProductPage from "./Pages/SingleProductPage";
+import Address from "./Pages/Address";
 
 const App = () => {
   return (
@@ -30,7 +31,8 @@ const App = () => {
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/search" element={<Search />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/product/:id" element={<SingleProductPage></SingleProductPage>}/>
+        <Route path="/address" element={<Address />} />
+        <Route path="/products/:id" element={<SingleProductPage></SingleProductPage>}/>
 
         {/* Checkout workflow */}
         <Route path="/checkout" element={<Navigate to="/checkout/address" replace />} />

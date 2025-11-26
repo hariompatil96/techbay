@@ -10,7 +10,7 @@ const SingleProductPage = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await axios.get(`http://192.168.29.133:5002/product/${id}`);
+        const res = await axios.get(`http://192.168.1.21:5000/products/${id}`);
         setProduct(res.data);
       } catch (error) {
         console.log("Error loading product:", error);

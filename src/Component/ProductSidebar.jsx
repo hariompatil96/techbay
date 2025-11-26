@@ -16,7 +16,7 @@ const ProductSidebar = () => {
   useEffect(() => {
     const fetchAllProducts = async () => {
       try {
-        const res = await axios.get("http://192.168.29.133:5002/products");
+        const res = await axios.get("http://192.168.1.21:5000/products");
 
         const products = Array.isArray(res.data)
           ? res.data

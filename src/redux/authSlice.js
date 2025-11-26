@@ -1,3 +1,5 @@
+//authSlice.js
+
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
@@ -9,7 +11,7 @@ export const fetchUserProfile = createAsyncThunk(
       const token = localStorage.getItem("access_token");
       if (!token) return rejectWithValue("No token found");
 
-      const res = await axios.get("http://192.168.29.133:5003/profile", {
+      const res = await axios.get("http://192.168.1.21:5000/viewprofile", {
         headers: { Authorization: `Bearer ${token}` },
       });
       return res.data;

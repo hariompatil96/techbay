@@ -7,7 +7,7 @@ export const fetchWishlist = createAsyncThunk(
   "wishlist/fetchWishlist",
   async (token, { rejectWithValue }) => {
     try {
-      const response = await axios.get("http://your-api.com/wishlist", {
+      const response = await axios.get("http://192.168.1.21:5000/viewwishlist", {
         headers: { Authorization: `Bearer ${token}` },
       });
       return response.data; // array of wishlist items
@@ -20,11 +20,11 @@ export const fetchWishlist = createAsyncThunk(
 // Add an item to wishlist
 export const addToWishlist = createAsyncThunk(
   "wishlist/addToWishlist",
-  async ({ token, product }, { rejectWithValue }) => {
+  async ({ token, productId }, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        "http://your-api.com/wishlist",
-        { productId: product.id },
+        `http://192.168.1.21:5000/addtowishlist/${String(productId)}`,
+        {  },
         { headers: { Authorization: `Bearer ${token}` } }
       );
       return response.data; // newly added item
@@ -39,7 +39,7 @@ export const removeFromWishlist = createAsyncThunk(
   "wishlist/removeFromWishlist",
   async ({ token, productId }, { rejectWithValue }) => {
     try {
-      await axios.delete(`http://your-api.com/wishlist/${productId}`, {
+      await axios.delete(`http://192.168.1.21:5000/removefromwishlist/${productId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       return productId;
@@ -61,14 +61,14 @@ const wishlistSlice = createSlice({
       })
       .addCase(fetchWishlist.fulfilled, (state, action) => {
         state.loading = false;
-        state.items = action.payload;
+        state.items = action.payload.wishlist;
       })
       .addCase(fetchWishlist.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
       .addCase(addToWishlist.fulfilled, (state, action) => {
-        state.items.push(action.payload);
+      state.items.push(action.payload.wishlistItem);
       })
       .addCase(removeFromWishlist.fulfilled, (state, action) => {
         state.items = state.items.filter(item => item.product_id !== action.payload);

@@ -3,11 +3,10 @@ import { Icon } from "@mui/material";
 
 const AddressForm = ({  addressData, setAddressData, nextStep }) => {
     console.log(addressData)
-  const [selectedAddress, setSelectedAddress] = useState("John Doe");
+  const [selectedAddress, setSelectedAddress] = useState("");
 
   const savedAddresses = [
-    { name: "John Doe", address: "123 Tech Lane, Silicon Valley, CA, 94043" },
-    { name: "Jane Smith", address: "456 Circuit Board, Austin, TX, 78701" },
+  
   ];
 
   const handleChange = (e) => {

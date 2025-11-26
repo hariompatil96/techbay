@@ -1,7 +1,7 @@
 // src/services/cartService.js
 import axios from "axios";
 
-const API_BASE = "http://192.168.29.133:5004"; // replace with your backend URL
+const API_BASE = "http://192.168.1.21:5000"; // replace with your backend URL
 
 const cartService = {
   // Fetch cart for a user
@@ -23,7 +23,7 @@ const cartService = {
 
   // Update cart item quantity
   updateCart: async (userId, cartItemId, quantity) => {
-    const res = await axios.put(`${API_BASE}/updatecart`, {
+    const res = await axios.put(`${API_BASE}/reducefromcart`, {
       userId,
       cartItemId,
       quantity,

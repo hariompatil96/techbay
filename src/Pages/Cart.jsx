@@ -6,6 +6,8 @@ import Navbar from "../Component/Navbar";
 const Cart = () => {
   const dispatch = useDispatch();
   const { user, loading: authLoading } = useSelector((state) => state.auth);
+  console.log("AUTH STATE:", user);
+
   const {
     items,
     loading: cartLoading,

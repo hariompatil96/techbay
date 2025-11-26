@@ -9,7 +9,7 @@ export const fetchCart = createAsyncThunk(
       const token = localStorage.getItem("access_token");
       if (!token) throw new Error("No token found");
 
-      const res = await axios.get("http://192.168.29.133:5004/viewcart", {
+      const res = await axios.get("http://192.168.1.21:5000/viewcart", {
         headers: { Authorization: `Bearer ${token}` },
       });
       return res.data.cart;
@@ -26,7 +26,7 @@ export const addToCart = createAsyncThunk(
     try {
       const token = localStorage.getItem("access_token");
       await axios.post(
-        "http://192.168.29.133:5004/addtocart",
+        "http://192.168.1.21:5000/addtocart",
         { product_id: productId, quantity },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -44,7 +44,7 @@ export const removeFromCart = createAsyncThunk(
     try {
       const token = localStorage.getItem("access_token");
       await axios.post(
-        "http://192.168.29.133:5004/removefromcart",
+        "http://192.168.1.21:5000/reducefromcart",
         { product_id: productId, quantity },
         { headers: { Authorization: `Bearer ${token}` } }
       );

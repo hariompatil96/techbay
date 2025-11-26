@@ -29,7 +29,7 @@ export default function LoginPage() {
   const onSubmit = async (data) => {
     setLoading(true);
     try {
-      const response = await axios.post("http://192.168.29.133:5000/login", data);
+      const response = await axios.post("http://192.168.1.21:5000/login", data);
 
       if (response.status === 200) {
         const { access_token, refresh_token, user } = response.data;
